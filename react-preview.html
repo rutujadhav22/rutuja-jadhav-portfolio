@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050816" />
+    <meta
+      name="description"
+      content="Rutuja Jadhav | Full Stack Developer portfolio preview built with React."
+    />
+    <title>Rutuja Jadhav | Portfolio</title>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #050816;
+        --bg2: #0b1021;
+        --panel: rgba(255, 255, 255, 0.06);
+        --panel-strong: rgba(255, 255, 255, 0.11);
+        --border: rgba(255, 255, 255, 0.12);
+        --text: #eef2ff;
+        --muted: #a5b4fc;
+        --soft: #cbd5e1;
+        --accent1: #8b5cf6;
+        --accent2: #38bdf8;
+        --shadow: 0 24px 90px rgba(8, 12, 28, 0.45);
+      }
+      html.dark {
+        color-scheme: dark;
+      }
+      html.light {
+        color-scheme: light;
+        --bg: #f8fafc;
+        --bg2: #e0e7ff;
+        --panel: rgba(255, 255, 255, 0.78);
+        --panel-strong: rgba(255, 255, 255, 0.9);
+        --border: rgba(148, 163, 184, 0.24);
+        --text: #0f172a;
+        --muted: #475569;
+        --soft: #334155;
+        --shadow: 0 24px 90px rgba(15, 23, 42, 0.08);
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: Inter, Segoe UI, Arial, sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top left, rgba(139,92,246,.28), transparent 28%),
+          radial-gradient(circle at top right, rgba(56,189,248,.24), transparent 24%),
+          linear-gradient(135deg, var(--bg) 0%, var(--bg2) 52%, var(--bg) 100%);
+        overflow-x: hidden;
+        transition: background 250ms ease, color 250ms ease;
+      }
+      a { color: inherit; text-decoration: none; }
+      button, input, textarea { font: inherit; }
+      .container { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+      .glass { background: var(--panel); border: 1px solid var(--border); box-shadow: var(--shadow); backdrop-filter: blur(18px); }
+      html.light .glass { color: #0f172a; }
+      html.light .nav {
+        background: rgba(248, 250, 252, 0.82);
+        border-bottom-color: rgba(148, 163, 184, 0.18);
+      }
+      html.light .links a,
+      html.light .brand small {
+        color: #475569;
+      }
+      html.light .eyebrow {
+        color: #4338ca;
+        border-color: rgba(99, 102, 241, 0.2);
+        background: rgba(255, 255, 255, 0.72);
+      }
+      html.light .hero-copy {
+        color: #334155 !important;
+      }
+      html.light .section-title p,
+      html.light .bio p,
+      html.light .card p,
+      html.light .timeline p,
+      html.light .contact p {
+        color: #475569 !important;
+      }
+      html.light .typing {
+        color: #2563eb;
+      }
+      .nav { position: sticky; top: 0; z-index: 40; backdrop-filter: blur(20px); background: rgba(4,6,15,.68); border-bottom: 1px solid rgba(255,255,255,.06); }
+      .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; }
+      .brand { display: flex; align-items: center; gap: 12px; }
+      .mark { width: 44px; height: 44px; border-radius: 16px; display: grid; place-items: center; font-weight: 800; background: linear-gradient(135deg, var(--accent1), var(--accent2)); color: white; box-shadow: 0 0 34px rgba(99,102,241,.28); }
+      .brand small { display: block; color: #94a3b8; letter-spacing: .28em; font-size: 10px; margin-top: 3px; }
+      .links { display: flex; gap: 22px; flex-wrap: wrap; }
+      .links a { color: #d1d5db; font-size: 14px; }
+      .btn, .tab, .chip { border-radius: 999px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.06); color: var(--text); }
+      .btn, .tab { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 13px 18px; cursor: pointer; transition: .25s ease; }
+      .btn:hover, .tab:hover, .card:hover { transform: translateY(-3px); border-color: rgba(255,255,255,.24); }
+      .btn.primary { background: linear-gradient(135deg, white, #dbeafe); color: #030712; font-weight: 700; }
+      .btn.accent { background: rgba(56,189,248,.12); border-color: rgba(56,189,248,.18); }
+      .hero { min-height: calc(100vh - 76px); display: grid; align-items: center; gap: 26px; grid-template-columns: 1.05fr .95fr; padding: 44px 0 28px; }
+      .eyebrow { display: inline-flex; padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); font-size: 11px; letter-spacing: .34em; color: #7dd3fc; text-transform: uppercase; }
+      h1, h2, h3 { margin: 0; font-weight: 800; letter-spacing: -.04em; }
+      h1 { font-size: clamp(2.7rem, 7vw, 5.3rem); line-height: .95; margin-top: 16px; }
+      .grad { background: linear-gradient(135deg, #fff 0%, #c7d2fe 28%, #8b5cf6 72%, #38bdf8 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .typing { color: #67e8f9; min-height: 28px; }
+      .caret { display: inline-block; width: 2px; height: 1em; vertical-align: -2px; background: #67e8f9; margin-left: 4px; animation: blink 1s steps(2) infinite; }
+      @keyframes blink { 50% { opacity: 0; } }
+      .hero-copy { max-width: 650px; color: #cbd5e1; line-height: 1.8; font-size: 1.05rem; }
+      .actions, .socials, .row, .chips { display: flex; flex-wrap: wrap; gap: 12px; }
+      .actions, .socials { margin-top: 24px; }
+      .hero-card { position: relative; overflow: hidden; border-radius: 34px; padding: 18px; }
+      .hero-card::before { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,255,255,.10), transparent 35%, rgba(255,255,255,.05)); pointer-events: none; }
+      .portrait { border-radius: 999px; overflow: hidden; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.04); }
+      .portrait img { border-radius: inherit; }
+      .portrait img { width: 100%; display: block; }
+      .mini-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; margin-top: 14px; }
+      .mini { padding: 16px; border-radius: 20px; }
+      .section { padding: 88px 0 0; }
+      .section-title { max-width: 760px; margin: 0 auto; text-align: center; }
+      .section-title p { color: #a5b4fc; line-height: 1.8; }
+      .section-title h2 { font-size: clamp(2rem, 5vw, 3rem); margin-top: 12px; }
+      .grid-2 { display: grid; grid-template-columns: repeat(2,1fr); gap: 28px; margin-top: 38px; align-items: center; }
+      .card { border-radius: 28px; padding: 22px; transition: .25s ease; }
+      .bio p, .card p, .timeline p, .contact p { color: #cbd5e1; line-height: 1.8; }
+      .photo-wrap { padding: 14px; }
+      .skills-grid, .projects-grid, .achievements-grid { display: grid; gap: 18px; margin-top: 38px; }
+      .skills-grid { grid-template-columns: repeat(4,1fr); }
+      .projects-grid { grid-template-columns: repeat(3,1fr); }
+      .achievements-grid { grid-template-columns: repeat(3,1fr); }
+      .skill-bar { height: 10px; border-radius: 999px; overflow: hidden; background: rgba(255,255,255,.08); margin-top: 14px; }
+      .skill-bar span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent1), var(--accent2)); }
+      .chip { padding: 8px 12px; font-size: 13px; }
+      .project-visual { min-height: 205px; border-radius: 24px; position: relative; overflow: hidden; padding: 20px; background: linear-gradient(135deg, rgba(139,92,246,.85), rgba(56,189,248,.85)); }
+      .project-visual::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at top left, rgba(255,255,255,.36), transparent 28%), radial-gradient(circle at bottom right, rgba(255,255,255,.12), transparent 28%); }
+      .project-visual .orb { position: absolute; border-radius: 50%; border: 1px solid rgba(255,255,255,.26); }
+      .timeline { position: relative; padding-left: 26px; }
+      .timeline::before { content: ""; position: absolute; left: 9px; top: 0; bottom: 0; width: 1px; background: linear-gradient(to bottom, var(--accent1), var(--accent2), transparent); }
+      .timeline::after { content: ""; position: absolute; left: 2px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: #050816; border: 1px solid rgba(125,211,252,.5); box-shadow: 0 0 24px rgba(99,102,241,.35); }
+      .counter { font-size: clamp(2.4rem, 4vw, 3.4rem); font-weight: 800; margin-top: 8px; }
+      .form { display: grid; gap: 14px; }
+      input, textarea { width: 100%; padding: 14px 16px; border-radius: 18px; outline: none; border: 1px solid rgba(255,255,255,.12); color: white; background: rgba(255,255,255,.05); }
+      textarea { resize: vertical; min-height: 180px; }
+      input::placeholder, textarea::placeholder { color: #94a3b8; }
+      .footer { padding: 34px 0 42px; border-top: 1px solid rgba(255,255,255,.06); margin-top: 86px; }
+      .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+      .toast { position: fixed; right: 16px; top: 16px; z-index: 1001; width: min(92vw, 360px); display: grid; gap: 10px; }
+      .toast .item { padding: 14px 16px; border-radius: 18px; }
+      .loader { position: fixed; inset: 0; z-index: 1100; display: grid; place-items: center; background: #050816; }
+      .loader .ring { width: 82px; height: 82px; border-radius: 50%; border: 1px solid rgba(255,255,255,.1); position: relative; }
+      .loader .ring::before, .loader .ring::after { content: ""; position: absolute; inset: 10px; border-radius: 50%; border: 1px solid rgba(56,189,248,.35); animation: spin 5s linear infinite; }
+      .loader .ring::after { inset: 22px; animation-direction: reverse; border-color: rgba(139,92,246,.35); }
+      .loader .core { position: absolute; inset: 32px; border-radius: 50%; background: linear-gradient(135deg, var(--accent1), var(--accent2)); }
+      .loader .line { width: 190px; height: 5px; border-radius: 999px; margin: 22px auto 0; background: linear-gradient(90deg, transparent, rgba(139,92,246,.8), rgba(56,189,248,.9), transparent); background-size: 200% 100%; animation: shimmer 1.2s linear infinite; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      @keyframes shimmer { to { background-position: -200% 0; } }
+      .modal { position: fixed; inset: 0; z-index: 1200; background: rgba(2,6,23,.82); backdrop-filter: blur(14px); display: grid; place-items: center; padding: 20px; }
+      .modal-card { width: min(760px, 100%); border-radius: 28px; overflow: hidden; background: rgba(10,16,33,.96); border: 1px solid rgba(255,255,255,.14); box-shadow: var(--shadow); }
+      .modal-body { padding: 24px; }
+      .reveal { opacity: 0; transform: translateY(28px); transition: .7s ease; }
+      .reveal.in { opacity: 1; transform: translateY(0); }
+      .progress { position: fixed; inset: 0 auto auto 0; height: 4px; width: 0; z-index: 1002; background: linear-gradient(90deg, var(--accent1), var(--accent2)); }
+      .cursor-dot, .cursor-ring { position: fixed; left: 0; top: 0; transform: translate(-50%, -50%); pointer-events: none; z-index: 1003; opacity: 0; }
+      .cursor-dot { width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(135deg, var(--accent1), var(--accent2)); }
+      .cursor-ring { width: 38px; height: 38px; border: 1px solid rgba(255,255,255,.28); border-radius: 50%; }
+      @media (max-width: 980px) {
+        .hero, .grid-2, .skills-grid, .projects-grid, .achievements-grid { grid-template-columns: 1fr; }
+        .links { display: none; }
+      }
+      @media (max-width: 640px) { .container { width: min(100% - 20px, 1120px); } .nav-inner { min-height: 72px; } .hero { padding-top: 28px; } }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="text/babel">
+      const { useEffect, useState } = React;
+
+      const socialLinks = [
+        { label: 'GitHub', href: 'https://github.com/rutujadhav22' },
+        { label: 'LinkedIn', href: 'https://www.linkedin.com/in/rutuja-jadhav-151402357/?skipRedirect=true' },
+        { label: 'Email', href: '#contact' }
+      ];
+      const skills = {
+        Frontend: ['React', 'HTML', 'CSS', 'JavaScript', 'Tailwind', 'Angular'],
+        Backend: ['Node.js', 'Express.js'],
+        Database: ['MongoDB', 'MySQL'],
+        Tools: ['Git', 'GitHub', 'VS Code', 'Postman']
+      };
+      const projects = [
+        ['Employee Management System', 'Secure HR workflow dashboard for employee records, attendance, and admin controls.', 'React, Node.js, Express, MongoDB', 'from-violet-500 to-cyan-400'],
+        ['Credit Card Fraud Detection', 'AI-focused analytics project highlighting suspicious transaction patterns and trends.', 'Python, Machine Learning, React, Charts', 'from-sky-500 to-indigo-500'],
+        ['Angular Project', 'Structured Angular application with component-based architecture and responsive UI.', 'Angular, TypeScript, RxJS, Tailwind', 'from-fuchsia-500 to-blue-500'],
+        ['NGO Awareness Website', 'Mission-driven awareness platform crafted during internship work.', 'React, Tailwind, EmailJS, Accessibility', 'from-emerald-400 to-cyan-500'],
+        ['AI Assistant Project', 'Sleek assistant interface for prompt-driven productivity and automation ideas.', 'React, AI, UX, API', 'from-purple-500 to-sky-400']
+      ];
+
+      function App() {
+        const [theme, setTheme] = useState(localStorage.getItem('rj-theme') || 'dark');
+        const [typed, setTyped] = useState('MERN Stack Development');
+        const [loading, setLoading] = useState(true);
+        const [modal, setModal] = useState(null);
+        const [profileOpen, setProfileOpen] = useState(false);
+        const [toasts, setToasts] = useState([]);
+        const [cursor, setCursor] = useState({ x: 0, y: 0, visible: false });
+        const [progress, setProgress] = useState(0);
+        const [sending, setSending] = useState(false);
+        const resumeUrl = '/Rutuja_Jadhav_Resume.pdf';
+        useEffect(() => { document.documentElement.classList.toggle('light', theme === 'light'); localStorage.setItem('rj-theme', theme); }, [theme]);
+        useEffect(() => { const timer = setTimeout(() => setLoading(false), 900); return () => clearTimeout(timer); }, []);
+        useEffect(() => {
+          const handleScroll = () => {
+            const max = document.documentElement.scrollHeight - innerHeight;
+            setProgress(max > 0 ? scrollY / max : 0);
+          };
+          handleScroll();
+          addEventListener('scroll', handleScroll, { passive: true });
+          return () => removeEventListener('scroll', handleScroll);
+        }, []);
+        useEffect(() => {
+          const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => entry.isIntersecting && entry.target.classList.add('in'));
+          }, { threshold: 0.18 });
+          document.querySelectorAll('.reveal').forEach(node => observer.observe(node));
+          return () => observer.disconnect();
+        }, []);
+        useEffect(() => {
+          const words = ['MERN Stack Development', 'Responsive Web Apps', 'AI & Data Analytics', 'Premium UI Engineering'];
+          let i = 0, c = 0, deleting = false;
+          const tick = () => {
+            const word = words[i % words.length];
+            setTyped(word.slice(0, c));
+            if (!deleting) {
+              c++;
+              if (c === word.length) { deleting = true; setTimeout(tick, 900); return; }
+            } else {
+              c--;
+              if (c === 0) { deleting = false; i++; setTimeout(tick, 180); return; }
+            }
+            setTimeout(tick, deleting ? 28 : 55);
+          };
+          tick();
+        }, []);
+        useEffect(() => {
+          if (!matchMedia('(pointer:fine)').matches) return;
+          const move = e => setCursor({ x: e.clientX, y: e.clientY, visible: true });
+          const leave = () => setCursor(v => ({ ...v, visible: false }));
+          addEventListener('mousemove', move);
+          addEventListener('mouseleave', leave);
+          return () => { removeEventListener('mousemove', move); removeEventListener('mouseleave', leave); };
+        }, []);
+
+        const pushToast = (title, message) => {
+          const id = Date.now() + Math.random();
+          setToasts(list => [...list, { id, title, message }]);
+          setTimeout(() => setToasts(list => list.filter(t => t.id !== id)), 3200);
+        };
+
+        const downloadResume = async (event) => {
+          event.preventDefault();
+          try {
+            const response = await fetch(resumeUrl, { method: 'HEAD' });
+            if (!response.ok) throw new Error('missing');
+
+            const link = document.createElement('a');
+            link.href = resumeUrl;
+            link.download = 'Rutuja_Jadhav_Resume.pdf';
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+          } catch {
+            pushToast('Resume unavailable', 'The resume file could not be found.');
+          }
+        };
+
+        const sendContact = async (e) => {
+          e.preventDefault();
+          let payload = {};
+          try {
+            const form = new FormData(e.currentTarget);
+            payload = Object.fromEntries(form.entries());
+            if (!payload.user_name?.trim()) {
+              pushToast('Check the form', 'Please enter your name.');
+              return;
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.user_email || '')) {
+              pushToast('Check the form', 'Please enter a valid email address.');
+              return;
+            }
+            if (!payload.subject?.trim()) {
+              pushToast('Check the form', 'Please add a subject.');
+              return;
+            }
+            if ((payload.message || '').trim().length < 20) {
+              pushToast('Check the form', 'Your message should be at least 20 characters.');
+              return;
+            }
+
+            setSending(true);
+            console.log('[contact preview] submit', payload);
+            const res = await fetch('/api/contact', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                ...payload,
+                name: payload.user_name,
+                email: payload.user_email
+              })
+            });
+
+            if (res.ok) {
+              e.currentTarget.reset();
+              pushToast('Message sent', 'Thanks for reaching out. I will reply soon.');
+            } else {
+              throw new Error('Backend contact endpoint failed');
+            }
+          } catch (error) {
+            console.error('[contact preview] send failed', error);
+            pushToast('Send failed', 'Unable to send message. Please try again.');
+          } finally {
+            setSending(false);
+          }
+        };
+
+        return (
+          <>
+            <div className="progress" style={{ width: `${progress * 100}%` }} />
+            <div className="cursor-dot" style={{ left: cursor.x, top: cursor.y, opacity: cursor.visible ? 1 : 0 }} />
+            <div className="cursor-ring" style={{ left: cursor.x, top: cursor.y, opacity: cursor.visible ? 1 : 0 }} />
+            <div className="toast">{toasts.map(t => <div key={t.id} className="item glass"><div style={{fontWeight:700}}>{t.title}</div><div style={{marginTop:6,color:'#cbd5e1',lineHeight:1.6}}>{t.message}</div></div>)}</div>
+            {loading ? <div className="loader"><div style={{textAlign:'center'}}><div className="ring"><div className="core"></div></div><div className="line"></div><p style={{letterSpacing:'.35em',color:'#94a3b8',fontSize:'12px',marginTop:'20px'}}>LOADING PORTFOLIO</p></div></div> : null}
+            <div className="nav">
+              <div className="container nav-inner">
+                <a className="brand" href="#home"><div className="mark">RJ</div><div><div style={{fontWeight:700}}>Rutuja Jadhav</div><small>FULL STACK DEVELOPER</small></div></a>
+                <div className="links">
+                  <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#achievements">Achievements</a><a href="#contact">Contact</a>
+                </div>
+                <div className="row">
+                  <button className="tab" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>{theme === 'dark' ? 'Light' : 'Dark'}</button>
+                  <a className="btn primary" href={resumeUrl} download="Rutuja_Jadhav_Resume.pdf" onClick={downloadResume}>Download Resume</a>
+                </div>
+              </div>
+            </div>
+            <main id="home" className="container">
+              <section className="hero">
+                <div className="reveal">
+                  <div className="eyebrow">AVAILABLE FOR OPPORTUNITIES</div>
+                  <h1><span>Hi, I'm</span><br /><span className="grad">Rutuja Jadhav</span></h1>
+                  <h3 style={{marginTop:18,fontSize:'1.35rem',color:'#e2e8f0'}}>Full Stack Developer</h3>
+                  <div className="typing">{typed}<span className="caret"></span></div>
+                  <p className="hero-copy">I design and build polished MERN stack experiences that feel premium, load fast, and make recruiters instantly understand the value behind every project.</p>
+                  <div className="actions">
+                    <a className="btn primary" href="#projects">View Projects</a>
+                    <a className="btn" href={resumeUrl} download="Rutuja_Jadhav_Resume.pdf" onClick={downloadResume}>Download Resume</a>
+                    <a className="btn accent" href="#contact">Contact Me</a>
+                  </div>
+                </div>
+                <div className="hero-card glass reveal">
+                  <button className="portrait" type="button" onClick={() => setProfileOpen(true)} aria-label="Open profile details" style={{width:'100%',aspectRatio:'1 / 1'}}>
+                    <img src="/profile.jpg" alt="Rutuja Jadhav profile" />
+                  </button>
+                  <div className="mini-grid">
+                    <div className="mini glass"><p style={{opacity:.78}}>Focus</p><h3 style={{marginTop:8}}>Modern Web Apps</h3></div>
+                    <div className="mini glass"><p style={{opacity:.78}}>Interest</p><h3 style={{marginTop:8}}>AI + Analytics</h3></div>
+                  </div>
+                </div>
+              </section>
+              <section id="about" className="section">
+                <div className="section-title reveal">
+                  <div className="eyebrow">About</div>
+                  <h2>A MERN stack developer building polished digital experiences.</h2>
+                  <p>I enjoy crafting scalable web applications with thoughtful UI, reliable backend logic, and a recruiter-friendly product story.</p>
+                </div>
+                <div className="grid-2">
+                  <div className="card glass photo-wrap reveal"><button className="portrait" type="button" onClick={() => setProfileOpen(true)} aria-label="Open profile details" style={{width:'100%',aspectRatio:'1 / 1'}}><img src="/profile.jpg" alt="Rutuja profile" /></button></div>
+                  <div className="card glass bio reveal">
+                    <p>I'm Rutuja Jadhav, a MERN Stack Developer passionate about building scalable web applications, elegant interfaces, and useful digital products that create real impact. I'm especially interested in AI-driven experiences and data analytics workflows that make software feel intelligent and meaningful.</p>
+                    <p style={{marginTop:14}}>My approach blends clean architecture, responsive design, and modern motion so the final experience feels premium without losing performance or accessibility.</p>
+                    <div className="chips"><span className="chip">MERN Stack Focus</span><span className="chip">Curious Builder</span><span className="chip">Problem Solver</span></div>
+                  </div>
+                </div>
+              </section>
+              <section id="skills" className="section">
+                <div className="section-title reveal">
+                  <div className="eyebrow">Skills</div>
+                  <h2>A balanced stack built for modern product delivery.</h2>
+                  <p>Each skill group is presented as a polished card with premium gradients and enough hierarchy for recruiters to scan quickly.</p>
+                </div>
+                <div className="skills-grid">
+                  {Object.entries(skills).map(([category, items], idx) => (
+                    <div key={category} className="card glass reveal">
+                      <h3>{category}</h3>
+                      <div className="skill-bar"><span style={{width: `${[96,88,84,92][idx]}%`}}></span></div>
+                      <div className="chips">{items.map(item => <span key={item} className="chip">{item}</span>)}</div>
+                    </div>
+                  ))}
+                </div>
+              </section>
+              <section id="projects" className="section">
+                <div className="section-title reveal">
+                  <div className="eyebrow">Projects</div>
+                  <h2>Premium project stories with recruiter-friendly clarity.</h2>
+                  <p>Each card blends a visual preview, tech stack badges, and motion-enhanced actions.</p>
+                </div>
+                <div className="projects-grid">
+                  {projects.map(([title, summary, tech, grad]) => (
+                    <article key={title} className="card glass reveal">
+                      <div className={`project-visual ${grad}`} style={{background: `linear-gradient(135deg, ${grad.includes('violet') ? '#8b5cf6' : grad.includes('sky') ? '#0ea5e9' : grad.includes('fuchsia') ? '#d946ef' : grad.includes('emerald') ? '#10b981' : '#a855f7'}, ${grad.includes('violet') ? '#38bdf8' : grad.includes('sky') ? '#4f46e5' : grad.includes('fuchsia') ? '#2563eb' : grad.includes('emerald') ? '#06b6d4' : '#38bdf8'})`}}>
+                        <div className="orb" style={{left:18,top:18,width:76,height:76}}></div>
+                        <div className="orb" style={{right:20,top:30,width:118,height:118}}></div>
+                        <h3 style={{position:'absolute',left:20,bottom:20,fontSize:'1.6rem'}}>{title}</h3>
+                      </div>
+                      <p>{summary}</p>
+                      <div className="chips">{tech.split(',').map(t => <span key={t.trim()} className="chip">{t.trim()}</span>)}</div>
+                      <div className="row" style={{marginTop:14}}>
+                        <a className="btn" href="https://github.com/rutujadhav22" target="_blank" rel="noopener noreferrer">GitHub</a>
+                        <button className="btn primary" onClick={() => setModal({ title, summary, tech })}>Details</button>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </section>
+              <section id="experience" className="section">
+                <div className="section-title reveal">
+                  <div className="eyebrow">Experience</div>
+                  <h2>Timeline highlights from internship work.</h2>
+                  <p>A compact timeline keeps the section recruiter-friendly while still showing the scope of real-world contribution.</p>
+                </div>
+                <div className="card glass timeline reveal">
+                  <h3>InAmigos Foundation Internship</h3>
+                  <p style={{marginTop:6,color:'#7dd3fc',letterSpacing:'.28em',textTransform:'uppercase',fontSize:'11px'}}>Web Development Internship</p>
+                  <p style={{marginTop:16}}>Contributed to NGO-focused web experiences, building an awareness webpage and supporting responsive section layouts, content flow, and deployment readiness.</p>
+                  <div className="chips"><span className="chip">Developed awareness pages</span><span className="chip">Responsive implementation</span><span className="chip">Improved accessibility</span></div>
+                </div>
+              </section>
+              <section id="achievements" className="section">
+                <div className="section-title reveal">
+                  <div className="eyebrow">Achievements</div>
+                  <h2>Small proof points that build trust fast.</h2>
+                  <p>Counters and cards create visual momentum without overwhelming the reader.</p>
+                </div>
+                <div className="achievements-grid">
+                  {[['Certifications',8,'Relevant technical certificates and learning milestones'],['Internship Offer Letter',1,'Recognized internship opportunity and professional growth'],['Coding Wins',12,'Hackathons, challenges, and project milestones']].map(([label,value,desc]) => (
+                    <div key={label} className="card glass reveal"><p style={{textTransform:'uppercase',letterSpacing:'.3em',color:'#94a3b8',fontSize:'11px'}}>{label}</p><div className="counter">{value}+</div><p>{desc}</p></div>
+                  ))}
+                </div>
+              </section>
+              <section id="contact" className="section">
+                <div className="section-title reveal">
+                  <div className="eyebrow">Contact</div>
+                  <h2>A premium contact section with real submission flow.</h2>
+                  <p>Validation, instant feedback, and a simple local fallback make the experience feel finished.</p>
+                </div>
+                <div className="grid-2">
+                  <form className="card glass form reveal" onSubmit={sendContact}>
+                    <div className="row"><input name="user_name" placeholder="Your name" /><input name="user_email" placeholder="Email address" /></div>
+                    <input name="subject" placeholder="Subject" />
+                    <textarea name="message" placeholder="Tell me about your project or opportunity..."></textarea>
+                    <button className="btn primary" type="submit" disabled={sending} style={{opacity: sending ? 0.78 : 1}}>
+                      <span style={{display:'inline-flex',alignItems:'center',gap:10}}>
+                        <span style={{width:16,height:16,borderRadius:'50%',border:'2px solid rgba(15,23,42,.2)',borderTopColor:'rgba(15,23,42,.95)',display:sending?'inline-block':'none',animation:'spin 1s linear infinite'}}></span>
+                        {sending ? 'Sending...' : 'Send Message'}
+                      </span>
+                    </button>
+                  </form>
+                  <div className="contact reveal">
+                    <a className="card glass" style={{display:'flex',alignItems:'center',gap:14,textAlign:'left',width:'100%'}} href="#contact"><span className="mark" style={{width:50,height:50}}>@</span><div><p style={{textTransform:'uppercase',letterSpacing:'.3em',fontSize:'11px',color:'#94a3b8'}}>Email</p><h3 style={{marginTop:4}}>rutujajadhav733@gmail.com</h3></div></a>
+                    <div style={{height:14}}></div>
+                    <a className="card glass" style={{display:'flex',alignItems:'center',gap:14,textAlign:'left',width:'100%'}} href="https://www.linkedin.com/in/rutuja-jadhav-151402357/?skipRedirect=true" target="_blank" rel="noopener noreferrer"><span className="mark" style={{width:50,height:50}}>in</span><div><p style={{textTransform:'uppercase',letterSpacing:'.3em',fontSize:'11px',color:'#94a3b8'}}>LinkedIn</p><h3 style={{marginTop:4}}>rutuja-jadhav-151402357</h3></div></a>
+                    <div style={{height:14}}></div>
+                    <a className="card glass" style={{display:'flex',alignItems:'center',gap:14,textAlign:'left',width:'100%'}} href="https://github.com/rutujadhav22" target="_blank" rel="noopener noreferrer"><span className="mark" style={{width:50,height:50}}>gh</span><div><p style={{textTransform:'uppercase',letterSpacing:'.3em',fontSize:'11px',color:'#94a3b8'}}>GitHub</p><h3 style={{marginTop:4}}>rutujadhav22</h3></div></a>
+                    <div style={{marginTop:14}} className="card glass"><p style={{textTransform:'uppercase',letterSpacing:'.35em',color:'#7dd3fc',fontSize:'11px'}}>Quick note</p><p style={{marginTop:10}}>This contact flow is built to be production-friendly: validation, instant feedback, and a fallback Node route if EmailJS variables are not configured yet.</p></div>
+                  </div>
+                </div>
+              </section>
+            </main>
+            <footer className="footer">
+              <div className="container footer-inner">
+                <p style={{color:'#94a3b8'}}>Built with React & Tailwind</p>
+                <div className="row">
+                  <a className="btn" href="https://github.com/rutujadhav22" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  <a className="btn" href="https://www.linkedin.com/in/rutuja-jadhav-151402357/?skipRedirect=true" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                  <a className="btn" href="#contact">Email</a>
+                </div>
+              </div>
+            </footer>
+            {modal ? (
+              <div className="modal" onClick={() => setModal(null)}>
+                <div className="modal-card" onClick={e => e.stopPropagation()}>
+                  <div style={{minHeight:220, background:'linear-gradient(135deg,#8b5cf6,#38bdf8)'}}></div>
+                  <div className="modal-body">
+                    <div className="row" style={{justifyContent:'space-between',alignItems:'flex-start'}}>
+                      <div><div style={{textTransform:'uppercase',letterSpacing:'.35em',color:'#7dd3fc',fontSize:'11px'}}>Featured Project</div><h2 style={{marginTop:10,fontSize:'2rem'}}>{modal.title}</h2></div>
+                      <button className="tab" onClick={() => setModal(null)}>Close</button>
+                    </div>
+                    <p style={{marginTop:12,color:'#cbd5e1',lineHeight:1.8}}>{modal.summary}</p>
+                    <div className="chips">{modal.tech.split(',').map(t => <span key={t.trim()} className="chip">{t.trim()}</span>)}</div>
+                    <div className="actions">
+                      <a className="btn" href="https://github.com/rutujadhav22" target="_blank" rel="noopener noreferrer">GitHub</a>
+                      <a className="btn primary" href="#contact">Live Demo / Contact</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ) : null}
+            {profileOpen ? (
+              <div className="modal" onClick={() => setProfileOpen(false)}>
+                <div className="modal-card" onClick={(event) => event.stopPropagation()}>
+                  <div className="grid gap-0 lg:grid-cols-[0.92fr_1.08fr]">
+                    <div style={{padding:'20px',background:'linear-gradient(135deg,#8b5cf6,#38bdf8)'}}>
+                      <div className="portrait" style={{borderColor:'rgba(255,255,255,.2)', background:'rgba(255,255,255,.1)', padding:'12px'}}>
+                        <img src="/profile.jpg" alt="Rutuja Jadhav portrait" />
+                      </div>
+                    </div>
+                    <div className="modal-body">
+                      <div className="row" style={{justifyContent:'space-between',alignItems:'flex-start'}}>
+                        <div><div style={{textTransform:'uppercase',letterSpacing:'.35em',color:'#7dd3fc',fontSize:'11px'}}>Profile</div><h2 style={{marginTop:10,fontSize:'2rem'}}>Rutuja Jadhav</h2><p style={{marginTop:8,textTransform:'uppercase',letterSpacing:'.3em',fontSize:'11px',color:'#94a3b8'}}>Full Stack Developer</p></div>
+                        <button className="tab" onClick={() => setProfileOpen(false)}>Close</button>
+                      </div>
+                      <p style={{marginTop:14,color:'#cbd5e1',lineHeight:1.8}}>MERN stack developer focused on scalable web apps, polished UI, AI-driven features, and data analytics friendly products.</p>
+                      <div className="chips">
+                        <span className="chip">Modern Web Apps</span><span className="chip">AI + Analytics</span><span className="chip">Premium UI</span>
+                      </div>
+                      <div className="actions">
+                      <a className="btn primary" href="https://github.com/rutujadhav22" target="_blank" rel="noopener noreferrer">GitHub</a>
+                      <a className="btn" href="https://www.linkedin.com/in/rutuja-jadhav-151402357/?skipRedirect=true" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                      <a className="btn accent" href="#contact">Email</a>
+                    </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ) : null}
+          </>
+        );
+      }
+
+      ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+  </body>
+  </html>

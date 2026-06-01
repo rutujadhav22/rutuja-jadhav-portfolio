@@ -1,0 +1,24 @@
+<svg width="640" height="800" viewBox="0 0 640 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g1" x1="81.6" y1="58.4" x2="567.2" y2="728" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8B5CF6"/>
+      <stop offset="0.48" stop-color="#4F46E5"/>
+      <stop offset="1" stop-color="#38BDF8"/>
+    </linearGradient>
+    <radialGradient id="g2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(320 240) rotate(90) scale(290 230)">
+      <stop stop-color="white" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="800" rx="40" fill="#050816"/>
+  <rect x="34" y="34" width="572" height="732" rx="34" fill="url(#g2)" stroke="url(#g1)" stroke-opacity="0.45" stroke-width="2"/>
+  <circle cx="320" cy="242" r="136" fill="url(#g1)" fill-opacity="0.18"/>
+  <circle cx="320" cy="238" r="104" fill="white" fill-opacity="0.06" stroke="white" stroke-opacity="0.2" stroke-width="2"/>
+  <path d="M257 233C257 196.549 286.549 167 323 167H330C366.451 167 396 196.549 396 233V258C396 294.451 366.451 324 330 324H323C286.549 324 257 294.451 257 258V233Z" fill="white" fill-opacity="0.16"/>
+  <path d="M204 497C213 409 264 370 320 370C376 370 427 409 436 497C438 520 421 540 398 540H242C219 540 202 520 204 497Z" fill="white" fill-opacity="0.12" stroke="white" stroke-opacity="0.14" stroke-width="2"/>
+  <path d="M275 548C291 532 341 532 357 548L406 598C427 619 413 654 383 654H257C227 654 213 619 234 598L275 548Z" fill="url(#g1)" fill-opacity="0.35"/>
+  <circle cx="248" cy="171" r="10" fill="#38BDF8"/>
+  <circle cx="393" cy="171" r="10" fill="#C084FC"/>
+  <circle cx="320" cy="680" r="86" fill="url(#g1)" fill-opacity="0.12"/>
+  <text x="320" y="742" text-anchor="middle" fill="white" fill-opacity="0.84" font-family="Inter, Arial, sans-serif" font-size="38" font-weight="700" letter-spacing="6">RUTUJA JADHAV</text>
+</svg>
